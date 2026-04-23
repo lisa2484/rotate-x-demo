@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+.ddd {
+    width: 80px;
+    height: 100px;
+    background-color: yellow;
+    border: 1px solid black;
+}
+
+</style>
+</head>
+<body>
+<div width="100%" style="height:10vh;" id="home" onmousemove="momo(event)" >
+<h1>The rotateX() Method</h1>
+<p>The rotateX() method rotates an element around its X-axis at a given degree.</p>
+<p id="aa"></p>
+<div class="ddd" id="qq" style="position: fixed;width: 80px;height: 100px;" onmousedown="mouseDowndown()" onmouseup="mouseUpup()" >
+
+</div>
+<p><b>Note:</b> Internet Explorer 9 (and earlier versions) does not support the rotateX() method.</p><p id="demo"></p>
+</div>
+
+</body>
+<script>
+var downdown=setInterval(mtyy,10);
+var movemove;
+var myDiv=document.getElementById("qq");
+var dd=window.innerHeight;
+var x; //滑鼠X座標
+var y; //滑鼠Y座標
+var xp; //滑鼠X座標轉換為px值
+var yp; //滑鼠Y座標轉換為px值
+var yy=100; //起始高度,掉落用
+var gms=0.98; //重力加速度
+var elasticity=0.6; //彈力,百分比計算
+var gs=0; //計算掉落和彈起距離,計算用
+var resistance=1; //阻力,未使用
+var aa=document.getElementById("aa"); //掉落物件id
+
+function mouseFollow(){//設定myDiv位置,使myDiv產生跟隨滑鼠位置
+	myDiv.style.left=xp;
+	myDiv.style.top=yp;
+}
+function mouseDowndown(){
+    gs=0; //歸零目前加速度
+    clearInterval(movemove); //防止Interval未停止,先停止後再執行新的
+    movemove=setInterval(mouseFollow,10);
+    clearInterval(downdown);
+    aa.innerHTML=dd+" "+myDiv.offsetTop+" "+gs+"  "+parseInt(yy)+" "+movemove+" "+downdown;//檢測用
+}
+function mouseUpup(){
+    yy=y; //將目前滑鼠高度設置成掉落高度
+    clearInterval(downdown); //防止Interval未停止,先停止後再執行新的
+    downdown=setInterval(mtyy,10);
+    clearInterval(movemove);
+}
+function momo(event){//以onmousemove常駐,紀錄滑鼠位置
+	x = event.clientX-40;
+    y = event.clientY-50;
+    xp=x+"px";
+    yp=y+"px";
+}
+function mtyy(){
+    if((yy+parseInt(myDiv.style.height))<=dd){
+    	myDiv.style.top=yy+"px";
+	}
+	else if(gs>0){
+		myDiv.style.top=(dd-parseInt(myDiv.style.height))+"px";
+		gs=gs*(-1);
+		gs=gs*elasticity;
+		yy+=gs;
+	}
+    if((yy+parseInt(myDiv.style.height))>dd){//掩飾用,防止物件低於視窗bottom
+        yy=(dd-parseInt(myDiv.style.height));
+    }
+    gs+=gms;
+    yy+=gs;
+    aa.innerHTML=dd+" "+myDiv.offsetTop+" "+gs+"  "+parseInt(yy);//檢測用
+}
+</script>
+</html>
